@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Your Name</title>
+  <meta name="description" content="Professional portfolio template. Replace content with your details." />
+  <style>
+   :root{
+      --accent: #82421a; /* user requested */
+      --bg: #0b0b0b;
+      --muted: #999;
+      --glass: rgba(255,255,255,0.03);
+      --card: rgba(255,255,255,0.03);
+      --maxw: 1100px;
+      --radius: 12px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg,var(--bg),#070707 120%);
+  color: #eee;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding:20px 12px;
+  display:flex;justify-content:center;
+}
+@media(max-width:500px){
+  body{ padding:12px 6px; }
+}
+
+    .container{width:100%;max-width:var(--maxw)}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#1f0f06);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .brand h1{font-size:18px;margin:0}
+    nav{display:flex;gap:14px;align-items:center}
+    a.btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+    /* hero */
+    .grid{
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:28px;
+}
+@media(max-width:1100px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02)}
+
+    .hero{padding:18px}
+    .hero h2{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin:10px 0 18px}
+    .hero .meta{display:flex;gap:10px;flex-wrap:wrap}
+    .meta .pill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-size:13px}
+
+    .profile{display:flex;flex-direction:column;gap:14px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(180deg,#111,#222);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700}
+    .resume-actions{display:flex;gap:8px;width:100%;justify-content:center}
+
+    /* projects */
+    .section{margin-top:20px}
+    .section h3{margin:6px 0 12px}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(max-width:600px){.projects{grid-template-columns:1fr}}
+    .proj{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+    .proj img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .proj h4{margin:0}
+    .proj p{color:var(--muted);margin:0;font-size:14px}
+    .proj .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:12px}
+
+    /* two-column lower */
+    .columns{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    @media(max-width:920px){.columns{grid-template-columns:1fr}}
+
+    /* education & skills */
+    .edu-item{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+
+    /* contact */
+    form{display:grid;gap:10px}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* small utilities */
+    .hr{height:1px;background:rgba(255,255,255,0.03);margin:14px 0;border-radius:2px}
+
+    /* resume modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{width:100%;max-width:900px;height:80vh;background:#050505;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .modal header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.02)}
+    .modal iframe{width:100%;height:calc(100% - 52px);border:0;background:#111}
+
+    .show{display:flex}
+
+    /* subtle animations */
+    .fade-up{transform:translateY(6px);opacity:0;animation:up .5s forwards}
+    @keyframes up{to{transform:none;opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Shahana Parveen</h1>
+          <div class="muted">Mern | Full-stack | Software Engineer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn btn-ghost" href="#projects">Projects</a>
+        <a class="btn btn-ghost" href="#education">Education</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+        <a class="btn btn-primary" id="openResume">View Resume</a>
+        <a class="btn" href="FinalResume.pdf" download id="downloadResume" style="background:transparent;border:1px solid var(--accent);color:var(--accent)">Download</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section class="card hero fade-up">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start">
+          <div>
+            <h2>Hi — I'm <span style="color:var(--accent)">Shahana Parveen</span></h2>
+            <p>I’m a developer who loves building reliable, user-friendly applications and learning new technologies to create better solutions.</p>
+            <div class="meta">
+              <div class="pill">Available for hire</div>
+              <div class="pill">Open to internships & full-time</div>
+              <div class="pill">Based in India</div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:10px">
+              <a class="btn btn-primary" href="#contact">Hire me</a>
+              <a class="btn btn-ghost" href="#projects">See projects</a>
+            </div>
+          </div>
+
+          <aside class="profile card" style="min-width:220px">
+            <div class="avatar">SP</div>
+            <div style="text-align:center">
+              <div style="font-weight:700">Shahana Parveen</div>
+              <div class="muted">Mern-Stack</div>
+              <div class="hr"></div>
+              <div class="muted">Email</div>
+              <div>shahanacs2003@gmail.com</div>
+              <div class="hr"></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+                <a class="btn-ghost btn" href="https://www.linkedin.com/in/shahana-parveen-437034290/">LinkedIn</a>
+                <a class="btn-ghost btn" href="https://github.com/Shahana7000">GitHub</a>
+              </div>
+            </div>
+            <div class="resume-actions">
+              <a href="FinalResume.pdf" download class="btn" style="background:var(--accent);color:#fff">Download CV</a>
+              <button class="btn btn-ghost" id="openResume2">Preview</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="section" id="projects">
+          <h3>Selected Projects</h3>
+          <div class="projects">
+            <article class="proj card">
+              <img src="https://static.vecteezy.com/system/resources/previews/011/071/366/non_2x/reminder-text-button-speech-bubble-reminder-colorful-web-banner-illustration-reminder-label-sign-template-vector.jpg" alt="project 1" />
+              <h4>Lecture Reminder System</h4>
+              <p class="muted">A Twilio-based reminder tool that alerts faculty through an automated voice call 10 minutes before their lecture begins, helping them stay prepared and on time.</p>
+              <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">RestApi</span><span class="tag">Twilio</span></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <a class="btn btn-ghost" href="#">Live</a>
+                <a class="btn btn-ghost" href="https://github.com/Shahana7000/Faculty-Reminder">Code</a>
+              </div>
+            </article>
+
+            <article class="proj card">
+              <img src="https://glowbyte.in/wp-content/uploads/2025/06/ecommerce-app.png" alt="project 2" />
+              <h4>E-Commerce Web App</h4>
+              <p class="muted">An e-commerce web app for frozen products, featuring category-wise listings, product details, a shopping cart, and a user-friendly checkout flow.</p>
+              <div class="tags"><span class="tag">Node</span><span class="tag">CSS</span><span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <a class="btn btn-ghost" href="#">Live</a>
+                <a class="btn btn-ghost" href="https://github.com/Shahana7000/E-Commerce-R">Code</a>
+              </div>
+            </article>
+
+            <article class="proj card">
+              <img src="https://www.vdocipher.com/blog/wp-content/uploads/2023/03/Top-21-Education-Apps-In-India-For-Online-Learning-2.jpg" alt="project 2" />
+              <h4>E-Learning Platform</h4>
+              <p class="muted">A public e-learning platform where college students can easily access notes, previous-year papers, important questions, and assignments—organized by university and college. Admins manage all study materials through a simple dashboard.</p>
+              <div class="tags"><span class="tag">Node</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">storage</span><span class="tag">MongoDB</span></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <a class="btn btn-ghost" href="#">Live</a>
+                <a class="btn btn-ghost" href="https://github.com/Shahana7000/E-Learning-Platform">Code</a>
+              </div>
+            </article>
+            <article class="proj card">
+              <img src="https://cdn.prod.website-files.com/62775a91cc3db44c787149de/64354a9596b0012f9c2b0365_Teal-Autofill-Applications.png" alt="project 2" />
+              <h4>Auto Job Applier</h4>
+              <p class="muted">An automated job-application tool built with Node.js and Puppeteer that scans selected platforms, filters relevant positions, auto-fills application forms, and sends detailed logs and summaries for easy review.</p>
+              <div class="tags"><span class="tag">Ai Agent</span></div>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <a class="btn btn-ghost" href="#">Live</a>
+                <a class="btn btn-ghost" href="#">Code</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="card fade-up">
+        <div>
+          <h3 id="education">Education</h3>
+          <div class="edu-item" style="margin-top:10px">
+            <div>
+              <div style="font-weight:700">BCA — Rungta College Science and Technology</div>
+              <div class="muted">2022 - 2025 • 7.5GPA</div>
+            </div>
+            <div class="muted">Bhilai</div>
+          </div>
+          <div class="edu-item" style="margin-top:10px">
+            <div>
+              <div style="font-weight:700">12th - National Public School</div>
+              <div class="muted">2022 •  65%</div>
+            </div>
+            <div class="muted">Bhilai</div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h3 style="margin-top:10px">Skills</h3>
+          <div class="skills" style="margin-top:8px">
+            <div class="tag">JavaScript</div>
+            <div class="tag">HTML & CSS</div>
+            <div class="tag">React</div>
+            <div class="tag">Node.js</div>
+            <div class="tag">Express.js</div>
+            <div class="tag">Node.js</div>
+             <div class="tag">MySql/MongoDB</div>
+            <div class="tag">Git/Github</div>
+            <div class="tag">Docker</div>
+            <div class="tag">CI/CD</div>
+            <div class="tag">Postman</div>
+            <div class="tag">Python(basic)</div>
+           
+          </div>
+
+          <div class="hr"></div>
+
+          <h3 style="margin-top:10px">Quick Links</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <a class="btn-ghost btn" href="https://www.linkedin.com/in/shahana-parveen-437034290/">LinkedIn</a>
+            <a class="btn-ghost btn" href="https://github.com/Shahana7000">GitHub</a>
+            <a class="btn-ghost btn" href="https://www.naukri.com/mnjuser/profile?id=&altresid">Naukri</a>
+            <a class="btn-ghost btn" href="https://leetcode.com/u/Shahana_2003/">Leetcode</a>
+            <a class="btn-ghost btn" href="https://codolio.com/profile/Shahana">Codolio</a>
+            
+
+
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <div class="columns">
+      <section class="card">
+        <h3>About</h3>
+        <p class="muted">I’m a self-driven learner who loves building things on the internet — from simple UI components to full project pages. I enjoy coding because it lets me create useful experiences from scratch, learn new skills every day, and constantly improve. I’m looking for opportunities where I can work on meaningful projects, collaborate with good mentors, and grow into a strong developer.</p>
+
+        <div class="section" style="margin-top:12px">
+          <h3>Experience / Internships</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <div class="edu-item">
+              <div>
+                <div style="font-weight:700">Self-Driven Software Projects | 2023–2025</div>
+                <div class="muted">
+                    <p>Worked on real-world problem–solving projects that simulate industry-level tasks and workflows. Designed, developed, and deployed 2–3 fully functional applications, handling everything from planning and UI design to backend logic and deployment. These projects helped me build strong skills in full-stack development, debugging, automation, and delivering production-ready solutions</p>
+
+                    </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" id="contact">
+        <h3>Contact</h3>
+        <p class="muted">Interested in hiring? Send a short message and your preferred contact time.</p>
+        <form onsubmit="submitForm(event)">
+          <input id="name" placeholder="Your name" required />
+          <input id="email" type="email" placeholder="Email" required />
+          <input id="role" placeholder="Role you're hiring for (optional)" />
+          <textarea id="message" placeholder="Short message" required></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <a class="btn btn-ghost" href="mailto:youremail@example.com?subject=Hiring%20-%20Your%20Name">Email directly</a>
+          </div>
+        </form>
+
+        <div style="margin-top:12px">
+          <h4>Availability</h4>
+          <div class="muted">Open for interviews — mornings IST preferred</div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>
+      <div>Shahana Portfolio</div>
+    </footer>
+
+  </div>
+
+  <!-- Resume preview modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <header>
+        <div style="font-weight:700">Resume Preview</div>
+        <div>
+          <a id="dl2" href="FinalResume.pdf" download class="btn">Download</a>
+          <button class="btn btn-ghost" id="closeModal">Close</button>
+        </div>
+      </header>
+      <iframe id="resumeFrame" src="FinalResume.pdf"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // small interactions
+    const modal = document.getElementById('modal');
+    const open = document.getElementById('openResume');
+    const open2 = document.getElementById('openResume2');
+    const close = document.getElementById('closeModal');
+    open && open.addEventListener('click', ()=> modal.classList.add('show'));
+    open2 && open2.addEventListener('click', ()=> modal.classList.add('show'));
+    close && close.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal && modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('show') });
+
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const role = document.getElementById('role').value;
+      const message = document.getElementById('message').value;
+
+      // default behavior: open mail client with prefilled content. Replace with server endpoint later.
+      const subject = encodeURIComponent('Hiring enquiry from ' + name + (role? (' — '+role): ''));
+      const body = encodeURIComponent(message + '\n\nContact: ' + name + ' — ' + email);
+      window.location.href = `mailto:shahanacs2003@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // small accessibility: allow Escape to close modal
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') modal.classList.remove('show') });
+  </script>
+</body>
+</html>
